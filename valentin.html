@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi 14 de Febrero</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9aa2, #ff4d6d);
+    overflow: hidden;
+    color: white;
+}
+
+/* Contenedor principal */
+.container {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 2;
+}
+
+/* Foto principal */
+.foto-container img {
+    width:150px; height:150px;
+    border-radius:50%;
+    border:3px solid white;
+    object-fit:cover;
+    animation:latido 2s infinite;
+    box-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+@keyframes latido {0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+
+/* Mensaje */
+h1 {margin-bottom:10px;}
+h2 {margin-bottom:50px; font-size:1.5em;}
+
+/* Botones */
+button {
+    border:none; padding:10px 20px; font-size:1em; border-radius:30px;
+    cursor:pointer; color:#ff3366; font-weight:bold; margin:0 20px;
+}
+
+/* Sobre animado */
+.carta {
+    position: fixed; top:50%; left:50%;
+    transform: translate(-50%, -50%) scale(0);
+    width:90%; max-width:500px;
+    background:#fff0f5; color:#b30059;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 0 30px rgba(0,0,0,0.3);
+    text-align:center;
+    z-index:5;
+    transition: transform 0.7s ease, opacity 0.7s ease;
+    overflow:hidden;
+    opacity:0;
+}
+.carta.activa {transform:translate(-50%,-50%) scale(1); opacity:1;}
+.carta img {
+    width:100%; max-width:300px; border-radius:15px; margin-bottom:20px;
+}
+.carta h2{margin-bottom:15px;}
+.carta p{margin-bottom:10px; font-size:1.1em; font-weight:500;}
+
+/* Explosión de corazones */
+.explosion {position:absolute; font-size:25px; animation:explode 1s ease-out forwards;}
+@keyframes explode {0%{transform:translate(0,0);opacity:1;}100%{transform:translate(var(--x),var(--y));opacity:0;}}
+
+/* Lluvia de corazones infinita */
+.heart {position:absolute; font-size:20px; animation:fall linear forwards;}
+@keyframes fall {0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(360deg);opacity:0;}}
+
+/* "Te amo" animado de colores y tamaños */
+.teamo {
+    position:absolute;
+    font-weight:bold;
+    animation:teamoAnim linear forwards;
+}
+@keyframes teamoAnim {
+    0%{transform:translate(0,0) scale(1) rotate(0deg); opacity:1;}
+    50%{transform:translate(var(--x),var(--y)) scale(var(--s)) rotate(360deg); opacity:0.8;}
+    100%{transform:translate(calc(var(--x)*1.5),calc(var(--y)*1.5)) scale(var(--s)) rotate(720deg); opacity:0;}
+}
+
+iframe {display:none;}
+@media(max-width:480px){.foto-container img{width:130px;height:130px;}}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="foto-container"><img src="foto.jpg" alt="Nuestra foto"></div>
+    <h1>❤️ Te Amo Muchísimo ❤️</h1>
+    <h2>¿Quieres ser mi 14 de febrero? 💌</h2>
+    <div>
+        <button id="si">Sí 💖</button>
+        <button id="no">No 😢</button>
+    </div>
+</div>
+
+<!-- Carta tipo sobre -->
+<div class="carta" id="carta">
+    <img src="foto-carta.jpg" alt="Nuestra foto en carta">
+    <h2>💌 Para el amor de mi vida 💌</h2>
+    <p>Gracias por estar en mi vida. <br>El <strong>11.09.2025</strong> fue el día más feliz y hermoso de mi vida, porque conocí al amor de mi vida. ❤️</p>
+    <p>Prometo estar para ti en las buenas y en las malas, acompañarte, cuidarte y amarte cada día más.</p>
+    <p style="font-weight:bold;">Tu morenito 💖</p>
+</div>
+
+<script>
+const botonSi=document.getElementById("si");
+const botonNo=document.getElementById("no");
+const carta=document.getElementById("carta");
+
+/* Botón No se escapa */
+botonNo.addEventListener("mouseover",()=>{botonNo.style.left=Math.random()*(window.innerWidth-100)+"px"; botonNo.style.top=Math.random()*(window.innerHeight-50)+"px";});
+botonNo.addEventListener("touchstart",()=>{botonNo.style.left=Math.random()*(window.innerWidth-100)+"px"; botonNo.style.top=Math.random()*(window.innerHeight-50)+"px";});
+
+/* Lluvia de corazones infinita */
+function crearCorazon(){const h=document.createElement("div"); h.classList.add("heart"); h.innerHTML="❤️"; h.style.left=Math.random()*100+"vw"; h.style.fontSize=(Math.random()*20+15)+"px"; h.style.animationDuration=(Math.random()*3+3)+"s"; document.body.appendChild(h); setTimeout(()=>h.remove(),8000);}
+setInterval(crearCorazon,150);
+
+/* Explosión inicial de corazones */
+function explosion(){for(let i=0;i<40;i++){const h=document.createElement("div"); h.classList.add("explosion"); h.innerHTML="💖"; h.style.left="50%"; h.style.top="50%"; h.style.setProperty('--x',(Math.random()-0.5)*600+"px"); h.style.setProperty('--y',(Math.random()-0.5)*600+"px"); document.body.appendChild(h); setTimeout(()=>h.remove(),1000);}}
+
+/* "Te amo" animado de colores, tamaños y direcciones */
+function teamos(){for(let i=0;i<25;i++){
+    const t=document.createElement("div"); t.classList.add("teamo"); t.innerHTML="Te amo ❤️"; 
+    t.style.left=window.innerWidth/2+"px"; t.style.top=window.innerHeight/2+"px"; 
+    t.style.setProperty('--x',(Math.random()-0.5)*800+"px");
+    t.style.setProperty('--y',(Math.random()-0.5)*600+"px");
+    t.style.setProperty('--s', (Math.random()*1+0.5));
+    const colores=['#ff3366','#ff6699','#ff99aa','#ff0033','#ff66cc'];
+    t.style.color=colores[Math.floor(Math.random()*colores.length)];
+    t.style.fontSize=(Math.random()*25+15)+"px";
+    t.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(),4000);
+}}
+
+/* Al hacer clic en Sí */
+botonSi.addEventListener("click",()=>{
+    explosion();
+    teamos();
+    carta.classList.add("activa");
+
+    // Música de YouTube
+    const iframe=document.createElement("iframe");
+    iframe.src="https://www.youtube.com/embed/0K3uT6m8V8k?autoplay=1&loop=1&playlist=0K3uT6m8V8k";
+    iframe.allow="autoplay";
+    document.body.appendChild(iframe);
+
+    // Crear "Te amo" continuamente cada 2s
+    setInterval(teamos,2000);
+});
+</script>
+
+</body>
+</html>
